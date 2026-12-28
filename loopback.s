@@ -83,7 +83,7 @@ op1f_loopback_in:
     IF CC JUMP .Lin_source;
     R1 = 1;
     CC = R0 == R1;
-    IF !CC JUMP .Lin_done;
+    IF !CC JUMP .Lin_ear;
 .Lin_source:
     R0 = [P1 + 0x48];
     CC = R0 == 0;
@@ -169,6 +169,29 @@ op1f_loopback_in:
     CC = R0 == 0;
     IF !CC JUMP .Lin_take;
     R2 = 2;
+    JUMP .Lin_mark;
+/* Out-in: the firmware's selector writes nothing to the selected input for it, so the vocoder and the amp heard nothing.
+ * The tape's playback of this block (the main pair, before the mixer adds the instrument) goes there, for the next
+ * block's voices. The tape alone: the whole output has the vocoder in it, and it would hear itself. */
+.Lin_ear:
+    R1 = 4;
+    CC = R0 == R1;
+    IF !CC JUMP .Lin_done;
+    P0.H = 0x1190;
+    P0.L = 0x27a0;
+    P2.H = 0x1190;
+    P2.L = 0x25a0;
+    R2 = 64;
+.Lin_tape:
+    R0 = [P0];
+    R1 = [P0 + 0x100];
+    [P2++] = R0;
+    [P2++] = R1;
+    P0 += 4;
+    R2 += -1;
+    CC = R2 == 0;
+    IF !CC JUMP .Lin_tape;
+    JUMP .Lin_done;
 .Lin_mark:
     P0.H = op1f_loopback_held;
     P0.L = op1f_loopback_held;

@@ -25,6 +25,8 @@ On the input screen, click the blue knob to step through the states. They apply 
 | wet | the dry synth alone | everything but the dry synth, and the return | the return |
 
 - Click the gray knob to keep the speaker on with a cable in the jack.
+- With out-in as the input, the vocoder and the amp hear the tape, in every state. The tape alone, not the whole output,
+  so the vocoder does not hear itself.
 - In wet, set your effect to 100% wet to hear only what comes back.
 - With the amp engine on the synth, the amp's sound is the return: wet+dry keeps it out of USB, and wet sends it
   alone, so the Field works as an amp for the computer. The Field plays it in both.
